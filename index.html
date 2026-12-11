@@ -37,7 +37,9 @@ h2{font-size:18px;font-weight:700;margin:0}
 /* hero */
 .hero{display:grid;grid-template-columns:1fr 160px;gap:32px;align-items:center}
 .photo{width:160px;height:206px;border-radius:12px;border:1px solid var(--line);object-fit:cover;display:block}
-.contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:16px}
+.contact{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:15px;margin-top:18px}
+.contact a{font-weight:600;padding:6px 12px;border:1px solid var(--accent);border-radius:8px}
+.contact a:hover{background:var(--accent-soft);text-decoration:none}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
 .cards.skills{margin:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
@@ -108,6 +110,7 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
     <a href="#publications">Publications</a>
     <a href="#activities">Activities</a>
     <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
   </div>
 </div></nav>
 
@@ -121,7 +124,7 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
       <p class="sub">Han WooHyeok</p>
       <p id="about">보안 솔루션을 직접 만들고 공격을 재현해 검증하는 데 관심이 많은 컴퓨터공학 전공생입니다. BadUSB 탐지 솔루션을 개발하고 데이터베이스 압축 부채널 공격을 연구하며, 위협을 분석하는 쪽과 방어를 구현·검증하는 쪽을 함께 경험했습니다. 공개된 구현도 그대로 신뢰하지 않고 직접 재현·검증하며, 여러 근거를 바탕으로 방어를 설계하고 구현하는 보안 엔지니어를 목표로 합니다.</p>
       <div class="contact">
-        <a href="https://github.com/hanwoooo">github.com/hanwoooo</a>
+        <a href="https://github.com/hanwoooo" target="_blank" rel="noopener">github.com/hanwoooo</a>
         <a href="mailto:hanwoo0919@gmail.com">hanwoo0919@gmail.com</a>
       </div>
     </div>
@@ -130,8 +133,8 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
 
   <div class="cards">
     <div class="card"><h3>Endpoint &amp; Vulnerability</h3><p>HID 명령 복원·위험도 산정 BadUSB 탐지 솔루션 개발, 무선 조종 프로토콜 패킷 분석·실기체 검증, CTF 리버싱 출제</p></div>
-    <div class="card"><h3>Security Research</h3><p>지능형 시스템 보안 연구실 학부연구생, DB 압축 부채널 공격 공개 구현의 결함 검증 및 쿼리 효율 성능 평가</p></div>
-    <div class="card"><h3>Detection &amp; Automation</h3><p>선박 네트워크 이상 트래픽·전파 방해 탐지 백엔드, CTF 풀이 AI 에이전트 자원 격리·운영, 취약점 자동 풀이 플랫폼 평가</p></div>
+    <div class="card"><h3>Security Research</h3><p>지능형 시스템 보안 연구실 학부연구생, DB 압축 부채널 공격 연구 성능 평가</p></div>
+    <div class="card"><h3>Detection &amp; Automation</h3><p>선박 네트워크 이상 트래픽·전파 방해 탐지 백엔드, 취약점 자동 풀이 플랫폼 평가</p></div>
   </div>
 </section>
 
@@ -141,21 +144,19 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
 
   <details class="proj" open>
     <summary>
-      <h2>Abang-All: HID 위장 장치의 키 입력 복원 및 실행 의미 분석을 통한 BadUSB 탐지 <a href="https://github.com/BadUSB-Solution/BadUSB-Solution" class="mono" style="font-size:12px">GitHub ↗</a> <a href="https://abang-all.vercel.app/" class="mono" style="font-size:12px">Site ↗</a></h2>
+      <h2>Abang-All: BadUSB 탐지 솔루션 <a href="https://github.com/BadUSB-Solution/BadUSB-Solution" target="_blank" rel="noopener" class="mono" style="font-size:12px">GitHub ↗</a> <a href="https://abang-all.vercel.app/" target="_blank" rel="noopener" class="mono" style="font-size:12px">Site ↗</a></h2>
       <span class="chev">›</span>
       <div class="meta"><b>2026.01 - 2026.10</b> · PM · 캡스톤 디자인</div>
       <p class="one">USB 장치 입력 키의 명령 복원 및 위험도 산정, 위험 장치 차단 Windows 보안 솔루션.</p>
       <div class="tags"><span class="tag">C++</span><span class="tag">Win32 API</span><span class="tag">SQLite</span><span class="tag">Python</span></div>
     </summary>
     <div class="body">
-      <h4>참여 형태</h4><ul><li>4인 팀 PM: 역할 분배·일정 조율, 주간 회의 주도, 보고서 작성 및 최종 발표</li></ul>
       <h4>담당 역할</h4>
       <ul>
         <li>명령어 탐지: PowerShell·CMD 명령 위협 매핑 DB(MatchingDB) 구축, 탐지 알고리즘 구현</li>
         <li>점수 산출: 명령 실행 의미 기반 위협 점수식 설계, 복합 위험도 산정 모듈 구현</li>
         <li>장치 인식: HID 장치 스캔, VID/PID 기반 장치 fingerprint 생성</li>
         <li>장치 통제: 미등록 장치 승인 흐름, 블랙리스트 장치 비활성화</li>
-        <li>진입 화면 UI 수정, 논문(점수 체계·평가 파트) 투고</li>
       </ul>
       <h4>성과</h4>
       <ul>
@@ -169,33 +170,23 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
 
   <details class="proj" open>
     <summary>
-      <h2>DBReach 사이드채널 연구</h2>
+      <h2>DB 압축 부채널 연구 (학부연구생)</h2>
       <span class="chev">›</span>
       <div class="meta"><b>2024.12 - 현재</b> · 학부연구생 · 지능형 시스템 보안 연구실</div>
-      <p class="one">데이터베이스 시스템에 대한 압축 부채널 공격 최적화 및 방어기술 개발. 논문 char-by-char 성능평가 파트 담당.</p>
+      <p class="one">데이터베이스 압축 부채널 공격·방어 연구과제에 학생연구원으로 참여.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">MariaDB</span></div>
     </summary>
     <div class="body">
-      <h4>담당 역할</h4>
       <ul>
-        <li>논문 char-by-char 성능평가 파트 실험 및 작성: DBREACH·G-DBREACH·제안기법 비교</li>
-        <li>최신 버전(MariaDB 12.2.2 · Ubuntu 24.04) 환경 구축·공격 코드 이식</li>
-        <li>G-DBREACH 이진탐색 구현 결함 발견: 경계값 덮어쓰기, 반복 조기 종료, 측정 오염</li>
-      </ul>
-      <h4>성과</h4>
-      <ul>
-        <li>G-DBREACH 재현 결함 수정 후 원논문 성능 수치 동일 재현, 이를 기준선으로 제안기법의 쿼리 효율 개선을 실험으로 입증</li>
-      </ul>
-      <h4>논문</h4>
-      <ul>
-        <li>연구 결과 Applied Sciences (MDPI) 투고·심사 중 · 제3저자</li>
+        <li>압축 부채널 공격 기법 성능평가 실험 담당</li>
+        <li>연구 결과 Applied Sciences (MDPI) 투고(심사 중)</li>
       </ul>
     </div>
   </details>
 
   <details class="proj" open>
     <summary>
-      <h2>Colloportus: 선박 위성통신 보안 서비스 <a href="https://github.com/colloportus-project/Server" class="mono" style="font-size:12px">GitHub ↗</a></h2>
+      <h2>Colloportus: 선박 위성통신 보안 서비스 <a href="https://github.com/colloportus-project/Server" target="_blank" rel="noopener" class="mono" style="font-size:12px">GitHub ↗</a></h2>
       <span class="chev">›</span>
       <div class="meta"><b>2024.07 - 2024.09</b> · 백엔드 · 사이버시큐리티 해커톤</div>
       <p class="one">선박 VSAT 네트워크 트래픽·주파수 AI 분석 기반 이상 트래픽 및 전파 방해(Jamming) 탐지·대시보드 서비스.</p>
@@ -208,7 +199,7 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
         <li>AI 탐지 결과 정상/비정상 분류 저장(MongoDB) 및 대시보드 연동</li>
         <li>비정상 IP 허용·차단 처리 흐름 구현</li>
       </ul>
-      <h4>후속 개인 작업 <b>현재 진행중</b></h4>
+      <h4>후속 개인 작업 — <b>현재 진행 중</b></h4>
       <ul>
         <li>합성 데이터 의존 한계 개선: 공개 선박 네트워크·항해 데이터 수집, 10초 구간별 트래픽량·주소 충돌·NMEA 문장 이상·위치/속도 불일치 특징 추출</li>
         <li>녹화 파일 단위 학습·평가 분리, 탐지율과 함께 오경보·탐지 지연 중심 평가로 탐지 엔진 시제품 개선</li>
@@ -219,30 +210,7 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
 
   <details class="proj" open>
     <summary>
-      <h2>CTF 풀이 AI 에이전트 운영·개선</h2>
-      <span class="chev">›</span>
-      <div class="meta"><b>2026.08 - 현재</b> · 팀 Good luck have fun</div>
-      <p class="one">오픈소스 CTF 풀이 에이전트(sane100400/Machine) 포크 기반, 장시간 무인 실행 시 발생하는 운영 문제 개선.</p>
-      <div class="tags"><span class="tag">Claude Code CLI</span><span class="tag">Bash</span><span class="tag">Python</span><span class="tag">WSL</span></div>
-    </summary>
-    <div class="body">
-      <h4>담당 역할</h4>
-      <ul>
-        <li>자원 관리: cgroup v2 MemoryHigh 기반 하위 프로세스까지 포함한 메모리 제한, 진행 상황 기반 타임아웃 자동 연장</li>
-        <li>격리: mount namespace로 실행 중 접근 가능한 경로를 작업 디렉터리로 제한하는 샌드박스 구성, Ghidra 연동</li>
-        <li>실패 반복 방지: 시도 간 기억 파일 유지, 원본 승인 판정 버그 수정</li>
-      </ul>
-      <h4>성과</h4>
-      <ul>
-        <li>정답키 보유 벤치마크 전 문제 플래그 일치</li>
-        <li>크립토 공격 방향 분류 Top-1 정확도 90%</li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="proj" open>
-    <summary>
-      <h2>CTF 문제 출제·검수 <a href="https://github.com/hanwoooo/ctf-challenges" class="mono" style="font-size:12px">GitHub ↗</a></h2>
+      <h2>CTF 문제 출제·검수 <a href="https://github.com/hanwoooo/ctf-challenges" target="_blank" rel="noopener" class="mono" style="font-size:12px">GitHub ↗</a></h2>
       <span class="chev">›</span>
       <div class="meta"><b>2025 - 2026</b> · 출제 · MJSEC</div>
       <p class="one">동아리 주최 CTF 문제 출제 및 AWS 기반 문제 서버 구축·운영. 입문자가 개념을 직접 풀며 보안에 흥미를 갖도록 설계.</p>
@@ -260,21 +228,19 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
         <li>HID (REV): BadUSB 키 입력 기록 복원, implant C2 인증 재구현으로 이어지는 2단계 문제 설계</li>
         <li>언인텐 차단 설계: 플래그 서버 단독 보관, sinkhole C2를 통한 동적 분석 우회 차단, 디코이 데이터 삽입</li>
         <li>SISYPUSH (REV): 게임 바이너리 기반 숨은 조건·검증 루틴 복원 문제 출제</li>
-        <li>Welcom_rev, MSG_BEET_REV_GUYS (REV), Bigstory! (MISC) 출제</li>
       </ul>
     </div>
   </details>
 
   <details class="proj" open>
     <summary>
-      <h2>드론 제어권 탈취 실험</h2>
+      <h2>Drongdrong: 드론 제어권 탈취 실험 <a href="papers/drongdrong-poster.pdf" target="_blank" rel="noopener" class="mono" style="font-size:12px">Poster ↗</a></h2>
       <span class="chev">›</span>
-      <div class="meta"><b>2026.04</b> · 팀장 · 무선 제어 보안 실험</div>
+      <div class="meta"><b>2026.01 - 2026.04</b> · 팀장 · 무선 제어 보안 실험</div>
       <p class="one">드론 정상 조종 트래픽 수집·분석 및 조종 명령 재현을 통한 무선 제어 방식의 명령 출처 검증 부재 실증.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Packet Analysis</span></div>
     </summary>
     <div class="body">
-      <h4>참여 형태</h4><ul><li>팀장: 실험 설계·진행</li></ul>
       <h4>담당 역할</h4>
       <ul>
         <li>정상 조종 트래픽 수집·분석: 조종 축 값, 이륙 플래그, XOR 체크섬, 전송 주기 식별</li>
@@ -294,8 +260,6 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
       <div class="tags"><span class="tag">MCP</span><span class="tag">Kali Linux</span><span class="tag">trivy</span></div>
     </summary>
     <div class="body">
-      <h4>참여 형태</h4>
-      <ul><li>분석팀: 평가 문제 선정, 플랫폼·비교군 테스트 직접 수행 및 결과 정리</li></ul>
       <h4>평가 설계</h4>
       <ul>
         <li>평가 데이터셋 구성: Dreamhack·공개 CTF 웹 문제 중 Node.js 의존성 CVE 문제 중심 선정</li>
@@ -331,7 +295,7 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
 <section id="publications">
   <p class="label">Publications</p>
   <ul class="rows">
-    <li><span class="when">2026.10.29</span><span class="what"><b>HID 위장 장치의 키 입력 복원 및 실행 의미 분석을 통한 BadUSB 탐지 기법</b> <a href="papers/cisc-w-2026-badusb.pdf" class="mono" style="font-size:12px">PDF ↗</a><small>한국정보보호학회 CISC-W 2026 논문집 Vol.36 No.2 pp.733-736 · 구두발표 · 제1저자<br><b>한우혁</b>, 곽나영, 정지윤, 정유찬, 현상원</small></span></li>
+    <li><span class="when">2026.10.29</span><span class="what"><b>HID 위장 장치의 키 입력 복원 및 실행 의미 분석을 통한 BadUSB 탐지 기법</b> <a href="papers/cisc-w-2026-badusb.pdf" target="_blank" rel="noopener" class="mono" style="font-size:12px">PDF ↗</a><small>한국정보보호학회 CISC-W 2026 논문집 Vol.36 No.2 pp.733-736 · 구두발표 · 제1저자<br><b>한우혁</b>, 곽나영, 정지윤, 정유찬, 현상원</small></span></li>
   </ul>
 </section>
 
@@ -355,8 +319,7 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
     <div class="card"><h3>Language</h3><div class="tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Java</span></div></div>
     <div class="card"><h3>Security</h3><div class="tags"><span class="tag">IDA</span><span class="tag">Ghidra</span><span class="tag">x64dbg</span><span class="tag">Burp Suite</span></div></div>
     <div class="card"><h3>System</h3><div class="tags"><span class="tag">Linux</span><span class="tag">WSL</span><span class="tag">Bash</span></div></div>
-    <div class="card"><h3>Backend &amp; Data</h3><div class="tags"><span class="tag">Django</span><span class="tag">MariaDB</span><span class="tag">MongoDB</span><span class="tag">SQLite</span></div></div>
-    <div class="card"><h3>Infra &amp; Tools</h3><div class="tags"><span class="tag">AWS EC2</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">GitHub</span></div></div>
+    <div class="card"><h3>Backend &amp; Infra</h3><div class="tags"><span class="tag">Django</span><span class="tag">MariaDB</span><span class="tag">MongoDB</span><span class="tag">AWS EC2</span><span class="tag">Docker</span></div></div>
   </div>
 </section>
 
