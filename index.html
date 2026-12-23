@@ -349,15 +349,19 @@ addEventListener('beforeprint',()=>document.querySelectorAll('details.proj').for
     if(localStorage.getItem("skipVisit"))return;
     st=JSON.parse(S.getItem("visit")||"null");
   }catch(e){return}
-  var tm;
+  var tm,cur=null,ts=Date.now();
+  function tick(){var n=Date.now();if(st&&cur)st.sec[cur]=(st.sec[cur]||0)+(n-ts)/1000;ts=n}
   function save(){try{S.setItem("visit",JSON.stringify(st))}catch(e){}clearTimeout(tm);tm=setTimeout(function(){if(!document.hidden)flush()},8000)}
   if(!st){
-    st={secs:0,sections:[],links:[]};save();
+    st={secs:0,sections:[],links:[],sec:{}};save();
     fetch(U,{method:"POST",body:JSON.stringify({type:"visit",path:location.pathname+location.hash,ref:document.referrer,lang:navigator.language,screen:screen.width+"x"+screen.height})})
       .then(function(r){return r.json()}).then(function(j){st.id=j.id;st.sig=j.sig;save()}).catch(function(){});
   }
+  st.sec=st.sec||{};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting&&st.sections.indexOf(e.target.id)<0){st.sections.push(e.target.id);save()}
+    var id=e.target.id;
+    if(e.isIntersecting){tick();cur=id;if(st.sections.indexOf(id)<0){st.sections.push(id);save()}}
+    else if(cur==id){tick();cur=null}
   })},{rootMargin:"-45% 0px -45% 0px"});
   document.querySelectorAll("section[id]").forEach(function(s){io.observe(s)});
   document.addEventListener("click",function(e){
@@ -367,10 +371,11 @@ addEventListener('beforeprint',()=>document.querySelectorAll('details.proj').for
     if(st.links.length>30)st.links.shift();save();
   },true);
   function flush(){
-    st.secs+=(Date.now()-t0)/1000;t0=Date.now();try{S.setItem("visit",JSON.stringify(st))}catch(e){}
-    if(st.id)navigator.sendBeacon(U,JSON.stringify({type:"update",id:st.id,sig:st.sig,sections:st.sections,links:st.links,secs:st.secs}));
+    tick();st.secs+=(Date.now()-t0)/1000;t0=Date.now();try{S.setItem("visit",JSON.stringify(st))}catch(e){}
+    if(st.id)navigator.sendBeacon(U,JSON.stringify({type:"update",id:st.id,sig:st.sig,sections:st.sections.map(function(id){return{id:id,s:Math.round(st.sec[id]||0)}}),links:st.links,secs:st.secs}));
   }
-  document.addEventListener("visibilitychange",function(){if(document.hidden)flush();else t0=Date.now()});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)flush();else{t0=ts=Date.now()}});
+  setInterval(function(){if(!document.hidden)flush()},30000);
   addEventListener("pagehide",function(){if(!document.hidden)flush()});
 })();
 </script>
