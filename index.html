@@ -345,8 +345,6 @@ addEventListener('beforeprint',()=>document.querySelectorAll('details.proj').for
 (function(){
   var U="https://visit-notify.hanwoo0919.workers.dev",S=sessionStorage,st,t0=Date.now();
   try{
-    if(/[?&]me(=|&|$)/.test(location.search))localStorage.setItem("skipVisit","1");
-    if(localStorage.getItem("skipVisit"))return;
     st=JSON.parse(S.getItem("visit")||"null");
   }catch(e){return}
   var tm,cur=null,ts=Date.now();
